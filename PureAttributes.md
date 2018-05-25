@@ -37,9 +37,9 @@ function transfer(orig, dest, value) {
 }
 ```
 
-The `getAttribute` and `updateAttribute` are system built in functions, responsible for retrieving and updating user information, associated with this smart contract. We are particularly interested in `updateAttribute`, which represents a side effect taking place in our `transfer` function.
+The `getAttribute` and `updateAttribute` are system built-in functions, responsible for retrieving and updating user information, associated with this smart contract. We are particularly interested in `updateAttribute`, which represents side effect taking place in our transfer function.
 
-How cold we get rid of it, so that there are no changes to the system state inside the functin's body? Lets try to write new version of this code.
+How can we get rid of it, so that there are no changes to the system state inside the function body? Let's try to write a new version of this code.
 
 ```JavaScript
 function transfer(orig, dest, value) {
