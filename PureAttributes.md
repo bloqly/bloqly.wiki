@@ -1,4 +1,4 @@
-# Pure Attributes
+# Pure Attributes, Functional Smart Contracts
 _TLDR: A simple data model that helps if you are trying to implement a new smart contracts machinery from the scratch at home. With JavaScript and functional programming_
 
 ---
