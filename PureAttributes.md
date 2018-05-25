@@ -1,23 +1,36 @@
 # Pure Attributes
 
+## Avoiding side effects
+
 Smart contracts are critical pieces of code, which should be simple to write and test.
 
 While serious development is going on these days in the area of formal code verification, the Pure Attributes idea is about using existing and widely accepted in industry approaches of functional programming.
 
-What if a smart contract is possible to represent as a function with no side effects,
-so that it is easy to test and to reason about? How could it possibly work?
+What if a smart contract is possible to represent as a function with no side effects, so that it is easy to test and to reason about? How could it possibly work?
 
 Lets do some prototyping and create a function which could act as a very simplified smart contract code for some imaginary cryptocurrency token.
 
-```JavaScript
-function transfer(caller, callee, amount) {
-    var callerAmount = getAttribute(caller, 'amount');
-    var calleeAmount = getAttribute(callee, 'amount');
+Our function will receive 3 arguments:
 
-    // amount boundaries check is skipped here
-    // for the sake of simplicity
-    updateAttribute(caller, 'amount', callerAmount - amount);
-    updateAttribute(callee, 'amount', calleeAmount + amount);
+- **orig** - the origin account address
+- **dest** - the destination account address
+- **amount** - the amount of tokens to transfer from origin to destination
+
+
+
+```JavaScript
+function transfer(orig, dest, amount) {
+
+    let origAmount = getAttribute(orig, 'amount');
+    let destAmount = getAttribute(dest, 'amount');
+
+    let newOrigAmount = origAmount - amount;
+    let newDestAmount = destAmount + amount;
+
+    if (newOrigAmount >= 0 && newDestAmount <= MAX_AMOUNT) {
+        updateAttribute(orig, 'amount', newOrigAmount);
+        updateAttribute(dest, 'amount', newDestAmount);
+    }
 }
 ```
 
@@ -26,20 +39,20 @@ The `getAttribute` and `updateAttribute` are system built in functions, responsi
 How cold we get rid of it, so that there are no changes to the system state inside the functin's body? Lets try to write new version of this code.
 
 ```JavaScript
-function transfer(caller, callee, amount) {
-    var callerAmount = getAttribute(caller, 'amount');
-    var calleeAmount = getAttribute(callee, 'amount');
+function transfer(orig, dest, amount) {
+    var origAmount = getAttribute(orig, 'amount');
+    var destAmount = getAttribute(dest, 'amount');
 
     return [
         {
-            target: caller,
+            target: orig,
             name: 'amount',
-            value: callerAmount - amount
+            value: origAmount - amount
         },
         {
-            target: callee,
+            target: dest,
             name: 'amount',
-            value: calleeAmount + amount
+            value: destAmount + amount
         }
     ];
 }
@@ -49,32 +62,59 @@ What have we done here and what does it mean:
 
 ```JavaScript
 {
-    target: callee,
+    target: dest,
     name: 'amount',
-    value: calleeAmount - amount
+    value: destAmount + amount
 }
 ```
 
 We have got our function executed and returned the results of calculations, which says:
-_Set attribute with name **amount** of target address **callee** to value **calleeAmount - amount**_
+_Set attribute with name **amount** of target address **dest** to value **destAmount + amount**_
 
-Implemented in functional language:
+## Code contracts
+
+Noticed that in the second example there is no boundaries check for the returned amounts? 
+Now we can ommit these checks from the main code logic in order to make it cleaner and delegate all the validation to the  special functions.
+
+```
+function validateAmount(amount) {
+    return amount >= 0 && amount <= MAX_AMOUNT;
+}
+```
+
+The returned list of attributes will be automatically verified with these predefined functions and if valid, account's attribute `amount` will be updated accordingly to returned values.
+
+## Using functional language
+
+What's the point of it? With the very first code example it would also work just fine, right?
+
+Using side effect free functions open doors to using a real functional language, which  brings additional benefits to our code - the absence of **null** and data structures immutability.
+
+Lets rewrite this small example in Elm. 
+
+> Unlike hand-written JavaScript, Elm code does not produce runtime exceptions in practice. Instead, Elm uses type inference to detect problems during compilation.
+http://elm-lang.org/
 
 ```Elm
 transfer : String -> String -> Int -> List Attribute
-transfer caller callee amount =
+transfer orig dest amount =
     let
-        callerAmount =
-            getAttribute caller "amount"
+        origAmount =
+            getAttribute orig "amount"
 
-        calleeAmount =
-            getAttribute callee "amount"
+        destAmount =
+            getAttribute orig "amount"
     in
-        [ { target = caller, name = "amount", value = callerAmount - amount }
-        , { target = callee, name = "amount", value = calleeAmount + amount }
+        [ { target = orig, name = "amount", value = origAmount - amount }
+        , { target = dest, name = "amount", value = destAmount + amount }
         ]
 ```
 
-TBC
+
+This, I believe, can drastically improve code testability, and verification. Elm is used here as an example, it is also possible to use other compiling to JavaScript languages like PureScript, TypeScript, Clojure.
+
+
+
+
 
 ...
