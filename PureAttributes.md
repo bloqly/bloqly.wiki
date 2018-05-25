@@ -119,7 +119,36 @@ This, I believe, can drastically improve code testability, and verification. Elm
 
 ## Attribute coordinates
 
-We have now 3 coordinates which allow us to identify attributes of an address. 
+We have now 2 coordinates which allow us to identify attributes of an address - account **address**, attribute **name**.
+
+So far so good. But what if we want to create several smart contracts? How would we know what function to call?
+
+I looks like we need another coordinate, an identifier for a smart contract. Lets call it **self**.
 
 
-...
+Would it be handy to have a possibility to call not only the default function of our smart contract `transfer`, but also introduce other functions? How would we address them? Lets agree on another attribute coordinate - **key**, which represents the function name.
+
+Now, lets create a transaction on our new blockchain which transfers some amount of tokens from address **orig** to **dest**.
+
+```JSON
+{
+    "orig": "origin address",
+    "dest": "destination address",
+    "value": 100,
+    "self": "smart contract address",
+    "key": "transfer"
+}
+
+```
+
+Or, transaction which creates a new smart contract
+
+```JSON
+{
+    "orig": "origin address",
+    "dest": "self - destination address",
+    "value": "smart contract code"
+}
+```
+
+Now we have a simple mental model, allowing us to easily implement smart contracts using side effect free functional programming approaches.  
