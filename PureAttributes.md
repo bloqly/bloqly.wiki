@@ -1,5 +1,5 @@
 # Pure Attributes
-_TLDR: a simple data model that helps if you are trying to implement a new smart contracts machinery from the scratch, even at home. With JavaScript and functional programming_
+_TLDR: A simple data model that helps if you are trying to implement a new smart contracts machinery from the scratch at home. With JavaScript and functional programming_
 
 ---
 
