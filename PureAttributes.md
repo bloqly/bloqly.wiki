@@ -5,7 +5,7 @@ _TLDR: A simple data model that helps if you are trying to implement a new smart
 
 ## Avoiding side effects
 
-Smart contracts are critical pieces of code, which should be simple to write and test.
+Smart contracts are crucial pieces of code, which should be simple to write and test.
 
 While serious development is going on these days in the area of formal code verification, the Pure Attributes idea is about using existing and widely accepted in industry approaches of functional programming.
 
