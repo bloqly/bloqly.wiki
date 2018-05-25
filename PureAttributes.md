@@ -72,12 +72,12 @@ What have we done here and what does it mean:
 ```
 
 We have got our function executed and returned the results of calculations, which says:
-_Set attribute with name **balance** of target address **dest** to new value **destBalance + value**_
+_Set attribute with name **balance** of target address **dest** to new value **destBalance + value**_.
 
 ## Code contracts
 
 Noticed that in the second example there is no boundaries check for the returned balances? 
-Now we can ommit these checks from the main code logic in order to make it cleaner and delegate all the validation to the  special functions.
+Now we can omit these checks from the main code logic in order to make it cleaner and delegate all the validation to the special functions.
 
 ```
 function validateBalance(balance) {
@@ -89,11 +89,11 @@ The returned list of attributes will be automatically verified with these predef
 
 ## Using functional language
 
-What's the point of it? With the very first code example it would also work just fine, right?
+What's the point of it? With the very first code example, it would also work just fine, right?
 
-Using side effect free functions open doors to using a real functional language, which  brings additional benefits to our code - the absence of **null** and data structures immutability.
+Using side-effect free functions open doors to using a real functional language, which brings additional benefits to our code - the absence of **null** and data structures immutability.
 
-Lets rewrite this small example in Elm. 
+Let's rewrite this small example in Elm. 
 
 > Unlike hand-written JavaScript, Elm code does not produce runtime exceptions in practice. Instead, Elm uses type inference to detect problems during compilation.
 http://elm-lang.org/
@@ -114,7 +114,7 @@ transfer orig dest value =
 ```
 
 
-This, I believe, can drastically improve code testability, and verification. Elm is used here as an example, it is also possible to use other compiling to JavaScript languages like PureScript, TypeScript, Clojure.
+This can drastically improve code testability and verification. Elm is used here as an example. It is also possible to use other compiling to JavaScript languages like PureScript, TypeScript, Clojure.
 
 
 ## Attribute coordinates
@@ -123,12 +123,12 @@ We have now 2 coordinates which allow us to identify attributes of an address - 
 
 So far so good. But what if we want to create several smart contracts? How would we know what function to call?
 
-I looks like we need another coordinate, an identifier for a smart contract. Lets call it **self**.
+It looks like we need another coordinate, an identifier for a smart contract. Let's call it **self**.
 
 
-Would it be handy to have a possibility to call not only the default function of our smart contract `transfer`, but also introduce other functions? How would we address them? Lets agree on another attribute coordinate - **key**, which represents the function name.
+Would it be handy to have a possibility to call not only the default function of our smart contract `transfer` but also introduce other functions? How would we address them? Using another attribute coordinate - **key**, which represents the function name.
 
-Now, lets create a transaction on our new blockchain which transfers some number of tokens from address **orig** to **dest**.
+Now, let's create a transaction on our new blockchain which transfers some number of tokens from address **orig** to **dest**.
 
 ```JSON
 {
@@ -141,7 +141,7 @@ Now, lets create a transaction on our new blockchain which transfers some number
 
 ```
 
-Or, transaction which creates a new smart contract
+Or, a transaction which creates a new smart contract:
 
 ```JSON
 {
@@ -151,4 +151,4 @@ Or, transaction which creates a new smart contract
 }
 ```
 
-Now we have a simple mental model, allowing us to easily implement smart contracts using side effect free functional programming approaches.  
+Now we have a simple mental model, allowing us to easily implement a smart contracts engine using side-effect free functional programming approaches.
