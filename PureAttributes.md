@@ -1,4 +1,7 @@
 # Pure Attributes
+_TLDR: a simple data model that helps if you are trying to implement a new smart contracts machinery from the scratch, even at home. With JavaScript and functional programming_
+
+---
 
 ## Avoiding side effects
 
@@ -114,7 +117,9 @@ transfer orig dest amount =
 This, I believe, can drastically improve code testability, and verification. Elm is used here as an example, it is also possible to use other compiling to JavaScript languages like PureScript, TypeScript, Clojure.
 
 
+## Attribute coordinates
 
+We have now 3 coordinates which allow us to identify attributes of an address. 
 
 
 ...
