@@ -9,30 +9,30 @@ Smart contracts are critical pieces of code, which should be simple to write and
 
 While serious development is going on these days in the area of formal code verification, the Pure Attributes idea is about using existing and widely accepted in industry approaches of functional programming.
 
-What if a smart contract is possible to represent as a function with no side effects, so that it is easy to test and to reason about? How could it possibly work?
+What if a smart contract is possible to represent as a function with no side effects so that it is easy to test and to reason about? How could it possibly work?
 
-Lets do some prototyping and create a function which could act as a very simplified smart contract code for some imaginary cryptocurrency token.
+Let's do some prototyping and create a function which could act as a very simplified smart contract code for some imaginary cryptocurrency token.
 
 Our function will receive 3 arguments:
 
 - **orig** - the origin account address
 - **dest** - the destination account address
-- **amount** - the amount of tokens to transfer from origin to destination
+- **value** - the number of tokens to transfer from origin to destination
 
 
 
 ```JavaScript
-function transfer(orig, dest, amount) {
+function transfer(orig, dest, value) {
 
-    let origAmount = getAttribute(orig, 'amount');
-    let destAmount = getAttribute(dest, 'amount');
+    let origBalance = getAttribute(orig, 'balance');
+    let destBalance = getAttribute(dest, 'balance');
 
-    let newOrigAmount = origAmount - amount;
-    let newDestAmount = destAmount + amount;
+    let newOrigBalance = origBalance - value;
+    let newDestBalance = destBalance + value;
 
-    if (newOrigAmount >= 0 && newDestAmount <= MAX_AMOUNT) {
-        updateAttribute(orig, 'amount', newOrigAmount);
-        updateAttribute(dest, 'amount', newDestAmount);
+    if (newOrigBalance >= 0 && newDestBalance <= MAX_BALANCE) {
+        updateAttribute(orig, 'balance', newOrigBalance);
+        updateAttribute(dest, 'balance', newDestBalance);
     }
 }
 ```
@@ -42,20 +42,20 @@ The `getAttribute` and `updateAttribute` are system built in functions, responsi
 How cold we get rid of it, so that there are no changes to the system state inside the functin's body? Lets try to write new version of this code.
 
 ```JavaScript
-function transfer(orig, dest, amount) {
-    var origAmount = getAttribute(orig, 'amount');
-    var destAmount = getAttribute(dest, 'amount');
+function transfer(orig, dest, value) {
+    var origBalance = getAttribute(orig, 'balance');
+    var destBalance = getAttribute(dest, 'balance');
 
     return [
         {
             target: orig,
-            name: 'amount',
-            value: origAmount - amount
+            name: 'balance',
+            value: origBalance - value
         },
         {
             target: dest,
-            name: 'amount',
-            value: destAmount + amount
+            name: 'balance',
+            value: destBalance + value
         }
     ];
 }
@@ -66,26 +66,26 @@ What have we done here and what does it mean:
 ```JavaScript
 {
     target: dest,
-    name: 'amount',
-    value: destAmount + amount
+    name: 'balance',
+    value: destBalance + value
 }
 ```
 
 We have got our function executed and returned the results of calculations, which says:
-_Set attribute with name **amount** of target address **dest** to value **destAmount + amount**_
+_Set attribute with name **balance** of target address **dest** to new value **destBalance + value**_
 
 ## Code contracts
 
-Noticed that in the second example there is no boundaries check for the returned amounts? 
+Noticed that in the second example there is no boundaries check for the returned balances? 
 Now we can ommit these checks from the main code logic in order to make it cleaner and delegate all the validation to the  special functions.
 
 ```
-function validateAmount(amount) {
-    return amount >= 0 && amount <= MAX_AMOUNT;
+function validateBalance(balance) {
+    return balance >= 0 && balance <= MAX_BALANCE;
 }
 ```
 
-The returned list of attributes will be automatically verified with these predefined functions and if valid, account's attribute `amount` will be updated accordingly to returned values.
+The returned list of attributes will be automatically verified with these predefined functions and if valid, account's attribute `balance` will be updated accordingly to returned values.
 
 ## Using functional language
 
@@ -100,16 +100,16 @@ http://elm-lang.org/
 
 ```Elm
 transfer : String -> String -> Int -> List Attribute
-transfer orig dest amount =
+transfer orig dest value =
     let
-        origAmount =
-            getAttribute orig "amount"
+        origBalance =
+            getAttribute orig "balance"
 
-        destAmount =
-            getAttribute orig "amount"
+        destBalance =
+            getAttribute orig "balance"
     in
-        [ { target = orig, name = "amount", value = origAmount - amount }
-        , { target = dest, name = "amount", value = destAmount + amount }
+        [ { target = orig, name = "balance", value = origBalance - value }
+        , { target = dest, name = "balance", value = destBalance + value }
         ]
 ```
 
@@ -128,7 +128,7 @@ I looks like we need another coordinate, an identifier for a smart contract. Let
 
 Would it be handy to have a possibility to call not only the default function of our smart contract `transfer`, but also introduce other functions? How would we address them? Lets agree on another attribute coordinate - **key**, which represents the function name.
 
-Now, lets create a transaction on our new blockchain which transfers some amount of tokens from address **orig** to **dest**.
+Now, lets create a transaction on our new blockchain which transfers some number of tokens from address **orig** to **dest**.
 
 ```JSON
 {
