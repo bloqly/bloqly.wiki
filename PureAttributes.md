@@ -9,7 +9,7 @@ Smart contracts are critical pieces of code, which should be simple to write and
 
 While serious development is going on these days in the area of formal code verification, the Pure Attributes idea is about using existing and widely accepted in industry approaches of functional programming.
 
-What if a smart contract is possible to represent as a function with no side effects so that it is easy to test and to reason about? How could it possibly work?
+What if a smart contract would be possible to represent as a function with no side effects so that it is easy to test and to reason about? How could it work?
 
 Let's do some prototyping and create a function which could act as a very simplified smart contract code for some imaginary cryptocurrency token.
 
