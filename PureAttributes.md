@@ -73,6 +73,7 @@ What have we done here and what does it mean:
 
 We have got our function executed and returned the results of calculations, which says:
 _Set attribute with name **balance** of target address **dest** to new value **destBalance + value**_.
+The underlying code will take it, check the returned values and save results of the calculation.
 
 ## Code contracts
 
