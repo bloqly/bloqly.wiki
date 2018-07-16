@@ -57,6 +57,14 @@ Under imperfect network condition this algorithm should behave almost like stand
 
 If the state of network is good, each block can contain >quorum votes. In this case 2 such consecutive blocks will create situation similar to successful  pre-commit and commit rounds in pBFT and all nodes can agree to move the LIB to the last block.
 
+## Blockchain size
+
+As each block should include as many validators signatures as possible, it raises concerns of node performance and blockchain size.
+
+Bloqly will use Schnorr signatures as described in https://github.com/sipa/bips/blob/bip-schnorr/bip-schnorr.mediawiki
+
+It will allow batch validation and compact multisignatures.
+
 ## But will it work?
 
 The proof of concept shows some quite promising results, lets see.
