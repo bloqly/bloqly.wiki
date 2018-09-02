@@ -145,8 +145,7 @@ curl -X POST -H "$JSON" -d '
 {
     "target": "58BF325AF01CCC78265EB715C1EB10EEA455905D4B50C2AC6541950D97DF8607",
     "key": "balance"
-}
-' http://localhost:9901/api/v1/data/properties/search
+}' http://localhost:9901/api/v1/data/properties/search
 ```
 
 Should output:
@@ -169,8 +168,7 @@ curl -X POST -H "$JSON" -d '
             "value": "100"
         }
     ]
-}
-' http://localhost:9901/api/v1/data/transactions    
+}' http://localhost:9901/api/v1/data/transactions    
 ```
 
 In response you should receive JSON representation of created transaction similar to the following:
@@ -198,8 +196,7 @@ curl -X POST -H "$JSON" -d '
 {
     "target": "58BF325AF01CCC78265EB715C1EB10EEA455905D4B50C2AC6541950D97DF8607",
     "key": "balance"
-}
-' http://localhost:9901/api/v1/data/properties/search
+}' http://localhost:9901/api/v1/data/properties/search
 ```
 
 Outputs:
@@ -215,8 +212,7 @@ curl -X POST -H "$JSON" -d '
 {
     "target": "5CA1EEF9AA50625F3B7AC637D35655174CAA2C4FAB559B294D6E7C924C9AA6D4",
     "key": "balance"
-}
-' http://localhost:9901/api/v1/data/properties/search
+}' http://localhost:9901/api/v1/data/properties/search
 ```
 
 Outputs:
