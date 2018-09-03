@@ -3,6 +3,8 @@
 Bloqly comes with preconfigured demo settings for a simplest blockchain network consisting of 4 nodes running a simplified cryptocurrency.
 It is for demo purposes only and not of a production quality yet. Please don't create an ICO using this software, at least not just yet.
 
+Most of the described API is documented with Swagger and accessible via link http://localhost:9901/swagger-ui.html on local node.
+
 ### Start nodes
 
 In order to test if things are working at all you can use provided demo configuration - four nodes with pre-configured settings.
