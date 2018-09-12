@@ -126,7 +126,7 @@ Lets initialize new blockchain using it:
 ```bash
 curl -X POST -H "$JSON" \
   -u main_admin:main_password \
-  -d "{\"space\":\"main\", \"path\": \"$(pwd)/demo/contract/currency", \"passphrase\":\"root password\"}" \
+  -d "{\"space\":\"main\", \"path\": \"$(pwd)/demo/contract/currency\", \"passphrase\":\"root password\"}" \
   http://127.0.0.1:9911/api/v1/admin/blockchain
 ``` 
 
