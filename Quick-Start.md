@@ -5,6 +5,26 @@ It is for demo purposes only and not of a production quality yet. Please don't c
 
 Most of the described API is documented with Swagger and accessible via link http://localhost:9901/swagger-ui.html on local node.
 
+## Prerequisites
+
+Postgres 10.4+, Gradle 4.7+
+
+See README https://github.com/bloqly/bloqly
+
+## Quick Quick start (TLDR)
+
+```bash
+git clone https://github.com/bloqly/bloqly
+cd ./bloqly
+gradle
+```
+
+This will start a single node with just one validator which produces blocks.
+
+Now you can skip most of the instructions of starting nodes and just jump to "Checking account balance" part.
+
+## Quick start
+
 ### Start nodes
 
 In order to test if things are working at all you can use provided demo configuration - four nodes with pre-configured settings.
